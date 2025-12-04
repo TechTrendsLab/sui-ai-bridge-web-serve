@@ -14,7 +14,7 @@ const { networkConfig, useNetworkVariable, useNetworkVariables } =
       superAdmin: "0xb03404959a2e5769ca7cb28432c315fb062a6a0bd7aa52c3cfe8968b3099998a",
       treasuryCap: "0xdd61451351810e190578ff7b5d143aa35f66b2c57c3f77d3fb9aaa6291d9e061",
       state: "0xaeab97f96cf9877fee2883315d459552b2b921edc16d7ceac6eab944dd88919c",
-      bridgeState: "0x49f734930bbf7c7b19dec38e0f40ed91987cf2cfe98f446ac182c9b9d1dbe882"
+      bridgeState: "0xd1892fc1120717999883bf275b8e58c54e17cefa2b816f9570d3885d3cd64d36"
     },
   });
 
