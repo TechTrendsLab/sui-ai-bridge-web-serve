@@ -30,7 +30,7 @@ function base64ToUint8ArrayForKey(base64: string): Uint8Array {
 export function initializeSuiSigner(privateKey: string) {
   try {
     // 创建 Sui 客户端
-    suiClient = new SuiClient({ url: networkConfig.testnet.url });
+    suiClient = new SuiClient({ url: networkConfig.mainnet.url });
 
     // 从私钥创建 keypair
     // 将 Base64 私钥转换为 Uint8Array
@@ -71,7 +71,7 @@ interface WormholeOperation {
   emitterAddress: string;
   sequence: string;
   vaa?: {
-    raw: string; 
+    raw: string;
     isDuplicated: boolean;
   };
   data?: {
@@ -110,16 +110,16 @@ export function base64ToUint8Array(base64: string): number[] {
   try {
     // 移除可能的空格和换行
     const cleanBase64 = base64.replace(/\s/g, "");
-    
+
     // 使用 atob 解码 Base64
     const binaryString = atob(cleanBase64);
-    
+
     // 转换为 u8 数组
     const bytes = new Uint8Array(binaryString.length);
     for (let i = 0; i < binaryString.length; i++) {
       bytes[i] = binaryString.charCodeAt(i);
     }
-    
+
     return Array.from(bytes);
   } catch (error) {
     console.error("Base64 解码失败:", error);
@@ -132,10 +132,10 @@ export function base64ToUint8Array(base64: string): number[] {
  */
 export async function queryVAA(txHash: string): Promise<VAAQueryResult> {
   try {
-    const apiUrl = `https://api.testnet.wormholescan.io/api/v1/operations?txHash=${txHash}`;
-    
+    const apiUrl = `https://api.wormholescan.io/api/v1/operations?txHash=${txHash}`;
+
     console.log(`正在查询 VAA: ${txHash}`);
-    
+
     const response = await fetch(apiUrl, {
       method: "GET",
       headers: {
@@ -354,7 +354,7 @@ export async function unlockFromEthereum(
     if (onProgress) onProgress("正在准备 Sui 交易...");
 
     const tx = await unlock(
-      networkConfig.testnet.bridgeState,
+      networkConfig.mainnet.bridgeState,
       vaaResult.vaa
     );
 

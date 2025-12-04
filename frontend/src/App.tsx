@@ -213,13 +213,13 @@ function App() {
   }, []);
 
   // Contracts
-  const { data: minFee } = useReadContract({
+  const { data: minFee, isLoading: isMinFeeLoading, error: minFeeError } = useReadContract({
     address: SURGE_BRIDGE_EXECUTOR_ADDRESS,
     abi: SURGE_BRIDGE_EXECUTOR_ABI,
     functionName: 'minFee',
   });
 
-  const { data: messageFee } = useReadContract({
+  const { data: messageFee, isLoading: isMessageFeeLoading, error: messageFeeError } = useReadContract({
     address: WORMHOLE_CORE_ADDRESS,
     abi: WORMHOLE_ABI,
     functionName: 'messageFee',
@@ -257,7 +257,7 @@ function App() {
     const fetchSuiBalance = async () => {
       if (suiAccount && suiClient && sourceChain === 'Sui') {
         try {
-          const surgeCoinType = `${networkConfig.testnet.packageId}::surge::SURGE`;
+          const surgeCoinType = `${networkConfig.mainnet.packageId}::surge::SURGE`;
           const { totalBalance } = await suiClient.getBalance({
             owner: suiAccount.address,
             coinType: surgeCoinType
@@ -302,8 +302,8 @@ function App() {
   };
 
   const getChainName = (chain: string) => {
-    if (chain === 'BSC') return 'BSC Testnet';
-    if (chain === 'Sui') return 'Sui Testnet';
+    if (chain === 'BSC') return 'BSC Mainnet';
+    if (chain === 'Sui') return 'Sui Mainnet';
     return chain;
   }
 
@@ -314,7 +314,17 @@ function App() {
     }
 
     if (messageFee === undefined || minFee === undefined) {
-      alert('Contract data not loaded yet');
+      console.error('Debug Bridge Config:', {
+        minFee,
+        minFeeError,
+        isMinFeeLoading,
+        messageFee,
+        messageFeeError,
+        isMessageFeeLoading,
+        SURGE_BRIDGE_EXECUTOR_ADDRESS,
+        WORMHOLE_CORE_ADDRESS
+      });
+      alert(`Contract data not loaded yet.\nMinFee Error: ${minFeeError?.message || 'None'}\nMessageFee Error: ${messageFeeError?.message || 'None'}`);
       return;
     }
 
